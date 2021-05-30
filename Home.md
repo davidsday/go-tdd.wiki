@@ -1,4 +1,4 @@
-Welcome to the go-tdd wiki!
+# Welcome to the go-tdd wiki!
 
 I use this plugin in my own Golang Test Driven Development workflow.  
 
@@ -17,14 +17,43 @@ I took a quick look at go-vim's handling of 'go test' to see what go-tdd's defic
 
 An Example function takes no arguments and always finishes with a print to STDOUT.  The Go Team have arranged to capture that STDOUT so that it might be compared to the contents of a go // xxxxxx comment in the function body just after the print statement that creates the STDOUT put.  If they match, the test passes, and if they don't it fails.  Neat.  Also they can be embedded in GoDocs and they are runnable there so that you will get a failure if they fall out of sync with your source code.
 
-Unfortunately, the Go Team handles Example Functions differently than regular tests.  They do not provide the filename and line number of the test in go test's output as they do for tests.  Also, for tests they provide the test's failure message (ususally something like "Got: 101, Want: 100") right along with the other info from the failing test.  They do provide the info, but spread over the next four lines of got test output.  This makes it very difficult for most all go test parsers, which read and process go test output line by line, to handle gracefully, go-tdd included.  
+Unfortunately, the Go Team handles Example Functions differently than regular tests.  They do not provide the filename and line number of the test in go test's output as they do for tests.  Also, for tests they provide the test's failure message (usually something like "Got: 101, Want: 100") right along with the other info from the failing test.  They do provide the info, but spread over the next four lines of got test output.  This makes it very difficult for most all go test parsers, which read and process go test output line by line, to handle gracefully, go-tdd included.  
 
 I noticed that when I run go test from go-tdd, I get back one long string of newline separated JSON objects, which I then loop through one at a time in a for loop.  So I decided to loop through them all first, converting them to a slice of structs which I can then traverse with an indexed for loop, which gives me the ability to look ahead or back as far as I want.  That makes it trivial to gather the four parts of the Example Test's failure message from the 4 JSON lines I haven't really gotten to yet. No complicated logic or extra buffers required.  
 
-Now, for the missing filename and line number.  I have now included a binary copy of ag, The Silver Searcher, in the plugin's /bin directory.  With it I can take the information the Go Team did provide us, the failing Example Test's name, and search for it in all the go files where it might reside.  The Silver Searcher is happy to provide us the missing filename and line number.  So now we have the info we need to treat our orphan child Example Tests as fully equal members of our test family.  Thus you should notice no particular difference in our presentation of Example Tests and regular tests, a very refreshing upgrade from how they are usually handled.
+Now, for the missing filename and line number.  I have now included a binary copy of ag, The Silver Searcher, in the plugin's /bin directory.  With it I can take the information the Go Team did provide us, the failing Example Test's name, and search for it in all the go files where it might reside.  The Silver Searcher is happy to provide us the missing filename and line number.  So now we have the info we need to treat our orphan child Example Tests as fully equal members of our test family.  Thus you should notice no particular difference in our presentation of Example Tests and regular tests, a refreshing upgrade from how they are usually handled.
+
+***
+
+I also looked at a couple other ways go-tdd compares and contrasts with vim-go's testing by looking at how go-tdd handles vim-go's testing data directories.  go-tdd does basically two things when looked at from a high level perspective.  It looks at and reacts to go test -v -json -cover output, both STDOUT and STDERR.  Most of the time go-tdd is dealing with STDOUT, which is go test's normal output mode.  But there are times, that it receives messages on STDERR.  These can have a lot of variability.  They are usually from Go's build tools.
+
+I elected to  capture these messages and display them in a yellow bar.  If they are too long to be shown on the one line yellow bar, I capture the entire message in StdErr.txt in the directory of the current package and I display a truncated yellow bar message with a trailer that says [See packagedir/StdErr.txt].  The programmer can view the entire StdErr.txt by pressing <LocalLeader>e, and Vim will load that file into a buffer for perusal.
+
+This approach has the virtue of working well for all STDERR messages.  It promises to also work for any future STDERR messages that the Go Team may add in the future.  
+
+vim-go tries to fit these very non standard messages into the same framework it uses for normal tests, sometimes not as effectively as I would like.
+
+On the other hand, vim-go was doing a noticeably better job handling multi-line error messages.  vim-go loads the second line of a multi-line error message into its own quick-fix list entry.  I was completely ignoring any multi-line failure messages.  I have fixed that now.  
+
+I append that second line to the first, so they both appear on the same line, which can wrap if necessary. I add a vertical bar '|' between each segment of the multi-line message so the user gets a visual clue that the message has separate parts.  
+
+So the two presentations are now the same in function, but slightly different in appearance.
+
+***
+
+Another difference between vim-go and go-tdd is in vim-go's accommodation of output from older Golang versions.  vim-go has been around for a long time now, and has kept the compatibility with the two or three older versions of Golang that don't quite follow today's output format.  I wrote go-tdd this year, with Go 1.16 and I have no particular interest in back dating my compatibility at this point.
+
+***
+
+vim-go has a portion of its testing directory structure which is devoted to testing its testing ability.  I have looked at go-tdd's handling
+of the tests, examples, and code snippets in that directory tree and I am pleased.  There is one test's results I don't yet understand.  vim-go is reporting a panic, but go-tdd reports success in a Green Bar.  I see no output from STDERR, and nothing in go test's output 
+that would even hint at a panic.  It might be that vim-go sets a timer and panics when the timer goes off.  I have to investigate further...
+
+I will continue perusing the vim-go testing and pick and choose things I feel might be valuable to us.
 
 
- Life is good .....
+Life is good .....
+
 Dave 
 
 
