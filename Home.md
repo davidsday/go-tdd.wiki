@@ -27,7 +27,7 @@ Now, for the missing filename and line number.  I have now included a binary cop
 
 I also looked at a couple other ways go-tdd compares and contrasts with vim-go's testing by looking at how go-tdd handles vim-go's testing data directories.  go-tdd does basically two things when looked at from a high level perspective.  It looks at and reacts to go test -v -json -cover output, both STDOUT and STDERR.  Most of the time go-tdd is dealing with STDOUT, which is go test's normal output mode.  But there are times, that it receives messages on STDERR.  These can have a lot of variability.  They are usually from Go's build tools.
 
-I elected to  capture these messages and display them in a yellow bar.  If they are too long to be shown on the one line yellow bar, I capture the entire message in StdErr.txt in the directory of the current package and I display a truncated yellow bar message with a trailer that says [See packagedir/StdErr.txt].  The programmer can view the entire StdErr.txt by pressing <LocalLeader>e, and Vim will load that file into a buffer for perusal.
+I elected to  capture these messages and display them in a yellow bar.  If they are too long to be shown on the one line yellow bar, I capture the entire message in StdErr.txt in the directory of the current package and I display a truncated yellow bar message with a trailer that says [See packagedir/StdErr.txt].  The programmer can view the entire StdErr.txt by pressing '<LocalLeader>'e, and Vim will load that file into a buffer for perusal.
 
 This approach has the virtue of working well for all STDERR messages.  It promises to also work for any future STDERR messages that the Go Team may add in the future.  
 
