@@ -8,7 +8,9 @@ So, unless there are any needs from you folk who have cloned it.  You'll likely 
 
 My main interests at the moment are Golang and Lisp.  I have moved one of my Neovim  configs to Fennel, a lisp that compiles to Lua.  It is working great and Fennel/Lisp seems to be a much more pleasing language to work in than Vimscript, which I can only use for a single purpose.  Whereas Lisp is used in many courses and is a more interesting language and it shields me from both Vimscript and Lua.
 
-==============================================================
+
+***
+
 
 Well!, So much for tapering off....
 I took a quick look at go-vim's handling of 'go test' to see what go-tdd's deficiencies might be, and I do see some areas to think about.  The first was Go Example Functions, which can be both tests and documentation.  They are really neat little beasties.  
