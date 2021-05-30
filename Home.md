@@ -13,7 +13,7 @@ My main interests at the moment are Golang and Lisp.  I have moved one of my Neo
 
 
 Well!, So much for tapering off....
-I took a quick look at go-vim's handling of 'go test' to see what go-tdd's deficiencies might be, and I do see some areas to think about.  The first was Go Example Functions, which can be both tests and documentation.  They are really neat little beasties.  
+I took a quick look at vim-go's handling of 'go test' to see what go-tdd's deficiencies might be, and I do see some areas to think about.  The first was Go Example Functions, which can be both tests and documentation.  They are really neat little beasties.  
 
 An Example function takes no arguments and always finishes with a print to STDOUT.  The Go Team have arranged to capture that STDOUT so that it might be compared to the contents of a go // xxxxxx comment in the function body just after the print statement that creates the STDOUT put.  If they match, the test passes, and if they don't it fails.  Neat.  Also they can be embedded in GoDocs and they are runnable there so that you will get a failure if they fall out of sync with your source code.
 
