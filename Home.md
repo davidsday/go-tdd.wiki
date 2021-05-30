@@ -8,12 +8,12 @@ So, unless there are any needs from you folk who have cloned it.  You'll likely 
 
 My main interests at the moment are Golang and Lisp.  I have moved one of my Neovim  configs to Fennel, a lisp that compiles to Lua.  It is working great and Fennel/Lisp seems to be a much more pleasing language to work in than Vimscript, which I can only use for a single purpose.  Whereas Lisp is used in many courses and is a more interesting language and it shields me from both Vimscript and Lua.
 
-========================================================================================================================================
+==============================================================
 
 Well!, So much for tapering off....
 I took a quick look at go-vim's handling of 'go test' to see what go-tdd's deficiencies might be, and I do see some areas to think about.  The first was Go Example Functions, which can be both tests and documentation.  They are really neat little beasties.  
 
-An Example function takes no arguments and always finishes with a print to STDOUT.  The Go Team have arranged to capture that STDOUt so that it might be compared to the contents of a go // xxxxxx comment in the function body just after the print statement that creates the STDOUT put.  If they match, the test passes, and if they don't it fails.  Neat.  Also they can be embedded in GoDocs and they are runnable there so that you will get a failure if they fall out of sync with your source code.
+An Example function takes no arguments and always finishes with a print to STDOUT.  The Go Team have arranged to capture that STDOUT so that it might be compared to the contents of a go // xxxxxx comment in the function body just after the print statement that creates the STDOUT put.  If they match, the test passes, and if they don't it fails.  Neat.  Also they can be embedded in GoDocs and they are runnable there so that you will get a failure if they fall out of sync with your source code.
 
 Unfortunately, the Go Team handles Example Functions differently than regular tests.  They do not provide the filename and line number of the test in go test's output as they do for tests.  Also, for tests they provide the test's failure message (ususally something like "Got: 101, Want: 100") right along with the other info from the failing test.  They do provide the info, but spread over the next four lines of got test output.  This makes it very difficult for most all go test parsers, which read and process go test output line by line, to handle gracefully, go-tdd included.  
 
