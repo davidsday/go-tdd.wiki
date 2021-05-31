@@ -8,6 +8,7 @@ So, unless there are any needs from you folk who have cloned it.  You'll likely 
 
 My main interests at the moment are Golang and Lisp.  I have moved one of my Neovim  configs to Fennel, a lisp that compiles to Lua.  It is working great and Fennel/Lisp seems to be a much more pleasing language to work in than Vimscript, which I can only use for a single purpose.  Whereas Lisp is used in many courses and is a more interesting language and it shields me from both Vimscript and Lua.
 
+[Shot go-tdd overview ](https://youtu.be/diRxrora2oc)
 
 ***
 
