@@ -51,8 +51,15 @@ vim-go has a portion of its testing directory structure which is devoted to test
 of the tests, examples, and code snippets in that directory tree and I am pleased.  There is one test's results I don't yet understand.  vim-go is reporting a panic, but go-tdd reports success in a Green Bar.  I see no output from STDERR, and nothing in go test's output 
 that would even hint at a panic.  It might be that vim-go sets a timer and panics when the timer goes off.  I have to investigate further...
 
-I will continue perusing the vim-go testing and pick and choose things I feel might be valuable to us.
+Well!  That's exactly what was going on.  vim-go has a global variable for setting a timeout, and vim-go calls panic() if that timeout is exceeded. vim-go's timeout defaults to 10s.  go test's default timeout is 10m, so go-tdd was not seeing go test's self inflicted panic.
 
+So, I think we are more or less back to where I ended the first paragraph or so above - Happy with go-tdd's performance, but willing to improve as seems appropriate and confident we are not missing anything of obvious importance in the go-tdd vs vim-go contrast and compare.
+
+I probably should reiterate that I LIKE vim-go, use it EVERY DAY, and cannot imagine programming in Golang without it.  But I missed my Red/Green/Yellow Bars and in order to get them back, needed my own go test parser.  
+
+I suppose an old Vimscript hand could have torn into vim-go's guts and accomplished the same, but I have no interest in becoming an old Vimscript hand, and with the separate parser written in Golang, I can simply and fairly transparently add go-tdd to vim-go and not have any dependencies on vim-go at all.  I had not mentioned it before, but go-tdd got its start as a Vimscript and actually evolved to the point of being roughly equivalent to the go-tdd you see today in that form.  Since I knew little about Vimscript, I did not know how to do testing in it, and so made heavy use of logging as my main quality control mechanism.  I even "borrowed" some functions from vim-go's autoload directories to facilitate things, but then vim-go would change and I would have to spend hours debugging and fixing. It was a nightmare.  
+
+My first iteration of go-tdd in Golang was more or less a direct translation of Vimscript to Golang, at least as direct a translation as possible between these two pretty different environments.  So once I had that working, it needed some very heavy refactoring to make it more testable and to get the Cyclomatic Complexity down to a reasonable level.  Now vim-go and go-tdd live very harmoniously beside each other and..
 
 Life is good .....
 
