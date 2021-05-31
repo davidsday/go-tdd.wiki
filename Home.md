@@ -25,7 +25,7 @@ Now, for the missing filename and line number.  I have now included a binary cop
 
 ***
 
-I also looked at a couple other ways go-tdd compares and contrasts with vim-go's testing by looking at how go-tdd handles vim-go's testing data directories.  go-tdd does basically two things when looked at from a high level perspective.  It looks at and reacts to go test -v -json -cover output, both STDOUT and STDERR.  Most of the time go-tdd is dealing with STDOUT, which is go test's normal output mode.  But there are times, that it receives messages on STDERR.  These can have a lot of variability.  They are usually from Go's build tools.
+I also looked at a couple other ways go-tdd compares and contrasts with vim-go's testing by looking at how go-tdd handles vim-go's testing data directories.  go-tdd does basically two things when looked at from a high level perspective.  It runs go test -v -json -cover and processes the STDOUT and STDERR it receives in reply.  go-tdd processes STDERR messages first.
 
 I elected to  capture these messages and display them in a yellow bar.  If they are too long to be shown on the one line yellow bar, I capture the entire message in StdErr.txt in the directory of the current package and I display a truncated yellow bar message with a trailer that says [See packagedir/StdErr.txt].  The programmer can view the entire StdErr.txt by pressing '<LocalLeader>'e, and Vim will load that file into a buffer for perusal.
 
@@ -33,7 +33,9 @@ This approach has the virtue of working well for all STDERR messages.  It promis
 
 vim-go tries to fit these very non standard messages into the same framework it uses for normal tests, sometimes not as effectively as I would like.
 
-On the other hand, vim-go was doing a noticeably better job handling multi-line error messages.  vim-go loads the second line of a multi-line error message into its own quick-fix list entry.  I was completely ignoring any multi-line failure messages.  I have fixed that now.  
+Go-tdd is quite a bit more informative than vim-go.  It parses the JSON output from go test and decides how to present the results. If all tests pass, it issues a Green Bar, if all tests run successfully (no panics or other issues) but at least one test fails, it issues a Red Bar.  If any tests are skipped, even if all the others passed, go-tdd issues a Yellow Bar.  We won't celebrate with a Green Bar unless 100% of the tests passed.
+
+On the other hand, vim-go was doing a noticeably better job handling multi-line error messages.  vim-go loads the second line of a multi-line error message into its own quick-fix list entry.  I was completely ignoring the second line of multi-line failure messages.  I have fixed that now.  
 
 I append that second line to the first, so they both appear on the same line, which can wrap if necessary. I add a vertical bar '|' between each segment of the multi-line message so the user gets a visual clue that the message has separate parts.  
 
