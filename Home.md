@@ -19,15 +19,15 @@ An Example function takes no arguments and always finishes with a print to STDOU
 
 Unfortunately, the Go Team handles Example Functions differently than regular tests.  They do not provide the filename and line number of the test in go test's output as they do for tests.  Also, for tests they provide the test's failure message (usually something like "Got: 101, Want: 100") right along with the other info from the failing test.  They do provide the info, but spread over the next four lines of got test output.  This makes it very difficult for most all go test parsers, which read and process go test output line by line, to handle gracefully, go-tdd included.  
 
-I noticed that when I run go test from go-tdd, I get back one long string of newline separated JSON objects, which I then loop through one at a time in a for loop.  So I decided to loop through them all first, converting them to a slice of structs which I can then traverse with an indexed for loop, which gives me the ability to look ahead or back as far as I want.  That makes it trivial to gather the four parts of the Example Test's failure message from the 4 JSON lines I haven't really gotten to yet. No complicated logic or extra buffers required.  
+The first few iterations of go-tdd also read go test's STDOUT one line at a time, in a for loop, thus making it difficult to look back or ahead arbitrary numbers of lines.  So I decided to loop through them all first, converting them to a slice of structs which I can then traverse with an indexed for loop, which gives me the ability to look ahead or back as far as I want.  That makes it trivial to gather the four parts of the Example Test's failure message from the 4 JSON lines I haven't really gotten to yet. No complicated logic or extra buffers required.  
 
-Now, for the missing filename and line number.  I have now included a binary copy of ag, The Silver Searcher, in the plugin's /bin directory.  With it I can take the information the Go Team did provide us, the failing Example Test's name, and search for it in all the go files where it might reside.  The Silver Searcher is happy to provide us the missing filename and line number.  So now we have the info we need to treat our orphan child Example Tests as fully equal members of our test family.  Thus you should notice no particular difference in our presentation of Example Tests and regular tests, a refreshing upgrade from how they are usually handled.
+Now, for the missing filename and line number.  I added a binary copy of ag, The Silver Searcher, in the plugin's /bin directory.  With it I can take the information the Go Team did provide us, the failing Example Test's name, and search for it in all the go files where it might reside.  The Silver Searcher is happy to provide us the missing filename and line number.  So now we have the info we need to treat our orphan child Example Tests as fully equal members of our test family.  Thus you should notice no particular difference in our presentation of Example Tests and regular tests, a refreshing upgrade from how they are usually handled.
 
 ***
 
 I also looked at a couple other ways go-tdd compares and contrasts with vim-go's testing by looking at how go-tdd handles vim-go's testing data directories.  go-tdd does basically two things when looked at from a high level perspective.  It runs go test -v -json -cover and processes the STDOUT and STDERR it receives in reply.  go-tdd processes STDERR messages first.
 
-I elected to  capture these messages and display them in a yellow bar.  If they are too long to be shown on the one line yellow bar, I capture the entire message in StdErr.txt in the directory of the current package and I display a truncated yellow bar message with a trailer that says [See packagedir/StdErr.txt].  The programmer can view the entire StdErr.txt by pressing '<LocalLeader>'e, and Vim will load that file into a buffer for perusal.
+I elected to  capture these messages and display them in a Yellow bar.  If they are too long to be shown on the one line Yellow bar, I capture the entire message in StdErr.txt in the directory of the current package and I display a truncated yellow bar message with a trailer that says [See packagedir/StdErr.txt].  The programmer can view the entire StdErr.txt by pressing '<LocalLeader>'e, and Vim will load that file into a buffer for perusal.
 
 This approach has the virtue of working well for all STDERR messages.  It promises to also work for any future STDERR messages that the Go Team may add in the future.  
 
@@ -43,7 +43,7 @@ So the two presentations are now the same in function, but slightly different in
 
 ***
 
-Another difference between vim-go and go-tdd is in vim-go's accommodation of output from older Golang versions.  vim-go has been around for a long time now, and has kept the compatibility with the two or three older versions of Golang that don't quite follow today's output format.  I wrote go-tdd this year, with Go 1.16 and I have no particular interest in back dating my compatibility at this point.
+Another difference between vim-go and go-tdd is in vim-go's accommodation of output from older Golang versions.  vim-go has been around for a long time now, and has kept the compatibility with the two or three older versions of Golang that don't quite follow today's output format.  I wrote go-tdd this year, with Go 1.16 and I at the moment have no reason to concern myself with backwards compatibility.
 
 ***
 
@@ -59,7 +59,11 @@ I probably should reiterate that I LIKE vim-go, use it EVERY DAY, and cannot ima
 
 I suppose an old Vimscript hand could have torn into vim-go's guts and accomplished the same, but I have no interest in becoming an old Vimscript hand, and with the separate parser written in Golang, I can simply and fairly transparently add go-tdd to vim-go and not have any dependencies on vim-go at all.  I had not mentioned it before, but go-tdd got its start as a Vimscript and actually evolved to the point of being roughly equivalent to the go-tdd you see today in that form.  Since I knew little about Vimscript, I did not know how to do testing in it, and so made heavy use of logging as my main quality control mechanism.  I even "borrowed" some functions from vim-go's autoload directories to facilitate things, but then vim-go would change and I would have to spend hours debugging and fixing. It was a nightmare.  
 
-My first iteration of go-tdd in Golang was more or less a direct translation of Vimscript to Golang, at least as direct a translation as possible between these two pretty different environments.  So once I had that working, it needed some very heavy refactoring to make it more testable and to get the Cyclomatic Complexity down to a reasonable level.  Now vim-go and go-tdd live very harmoniously beside each other and..
+My first iteration of go-tdd in Golang was more or less a direct translation of Vimscript to Golang, at least as direct a translation as possible between these two pretty different environments.  So once I had that working, it needed some very heavy refactoring to make it more testable and to get the Cyclomatic Complexity down to a reasonable level.  Now vim-go and go-tdd live very harmoniously beside each other.
+
+Just a word on logging vs TDD.  Generally speaking, earlier in my programming life, I subscribed to the log EVERYTHING philosophy. And that served me well at the time.  I find now though that TDD and low Cyclomatic Complexity with high percentages of test coverage is vastly superior.  In a comprehensive test suite, a Red Bar pretty much screams at you in which function your bug resides.  If your Cyclomatic complexity is low, that function is small and easily debugged. go-tdd will tell you exactly the filename and line number of the test that failed. Opening the QuickFix list '<Leader>'q takes you straight there.  '<LocalLeader>'a takes you to the Alternate file. If a new person joins your team, each function has executable documentation demonstrating how to use that function.
+
+
 
 Life is good .....
 
