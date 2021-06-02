@@ -14,7 +14,9 @@ I just recently noticed that many of my go-tdd tests had my habitual directory s
 
 So this morning I set about decoupling the tests from these assumptions.  I would be embarrassed to share with you how many times the word "dave" occurred in paths in the _test.go files!  I think I am about done with that, but if I have missed anything, I'll fix it as I find them.
 
-Well, this was supposed to be a learning and growing experience I guess.
+Well, this was supposed to be a learning and growing experience I guess.  My intention is to migrate to using Vim and Neovim's native package management facilities over the next month or so.  I have one of my virtual machines running Packer now. 
+
+I should mention that I put a short video of me demoing go-tdd on YouTube and there is a link to it in the go-tdd README page.
 
 Another recent change is that I had gotten up to 6 or so command line arguments that were needed to fire off go-tdd from Vim, so I have switched to bundling them all up in a Vimscript map and marshaling them into one JSON string for the command line.  It just tidies things up some.
 
