@@ -16,9 +16,9 @@ So this morning I set about decoupling the tests from these assumptions.  I woul
 
 Well, this was supposed to be a learning and growing experience I guess.  My intention is to migrate to using Vim and Neovim's native package management facilities over the next month or so.  I have one of my virtual machines running Packer now. 
 
-I should mention that I put a short video of me demoing go-tdd on YouTube and there is a link to it in the go-tdd README page. It is informative, but the audio is somewhat mushy.  I ordered a camera/microphone combo and the results are weak.  I have another on order and we'll see how that does.  I have no particular interest in becoming a YouTube publisher but felt a little demonstration of go-tdd might be helpful.
+I should mention that I put a short video of me demoing go-tdd on YouTube and there is a link to it in the go-tdd README page. 
 
-Another recent change is that I had gotten up to 6 or so command line arguments that were needed to fire off go-tdd from Vim, so I have switched to bundling them all up in a Vimscript map and marshaling them into one JSON string for the command line.  It just tidies things up some.
+Another recent change is that I had gotten up to 6 or so command line arguments that were needed to fire off go-tdd from Vim, so I have switched to bundling them all up in a Vimscript map and marshaling them into one JSON string.  So now there is only this one JSON object as an argument on the command line.  It just tidies things up some.
 
 At any rate,
 
